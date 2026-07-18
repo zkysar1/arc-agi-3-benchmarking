@@ -207,3 +207,19 @@
   pricing:
     input: 2.00
     output: 12.00
+
+- id: "groq-llama-3-3-70b"
+  agent:
+    MAX_ACTIONS_BASELINE_MULTIPLIER: 5.0
+    MAX_CONTEXT_LENGTH: 120_000
+  runtime:
+    sdk: "openai-python"
+    api: "chat_completions"
+    state: "manual_rolling"
+  client:
+    base_url: "https://api.groq.com/openai/v1"
+    api_key_env: "GROQ_API_KEY"
+  request:
+    model: "llama-3.3-70b-versatile"
+    max_tokens: 32_000
+  pricing: {}
